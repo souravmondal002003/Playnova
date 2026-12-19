@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PLAYNOVA — Play Free Browser Mini Games Online</title>
+  <meta name="description" content="PLAYNOVA: Play More. Laugh More. Challenge Yourself. Enjoy 10 free, fast, mobile-friendly HTML5 mini games including Flappy Challenge, 2048, Snake, Memory Match, and more." />
+  <meta name="keywords" content="PLAYNOVA, free mini games, HTML5 games, browser games, 2048, snake game, flappy challenge, reaction test, memory match" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="PLAYNOVA — Play More. Laugh More. Challenge Yourself." />
+  <meta property="og:description" content="Play 10 instant browser mini games with daily challenges, local leaderboards, and zero downloads." />
+  <meta property="og:site_name" content="PLAYNOVA" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PLAYNOVA — Free Mini Games" />
+  <meta name="twitter:description" content="Play More. Laugh More. Challenge Yourself." />
+
+  <!-- Structured Data (JSON-LD) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "name": "PLAYNOVA",
+    "description": "Play More. Laugh More. Challenge Yourself. Free mobile-first HTML5 mini games platform.",
+    "genre": "Arcade, Puzzle, Reflex, Strategy, Classic"
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to content</a>
+
+  <!-- Modern Navigation Bar -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand" aria-label="PLAYNOVA Home">
+        <div class="brand-icon" aria-hidden="true">▶</div>
+        <div class="brand-text">PLAY<span>NOVA</span></div>
+      </a>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links">
+          <li><a href="#trending">Trending</a></li>
+          <li><a href="#categories">All Games</a></li>
+          <li><a href="#recent">Recently Played</a></li>
+          <li><a href="#scores">Top Scores</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="randomGameNavBtn" class="btn btn-secondary btn-sm" title="Play a random game">🎲 Random</button>
+        <button id="soundToggleNav" class="icon-btn" title="Toggle sound effects" aria-label="Toggle sound">🔊</button>
+        <button id="themeToggleBtn" class="icon-btn" title="Switch dark/light theme" aria-label="Switch theme">☀️</button>
+        <button id="mobileMenuBtn" class="icon-btn mobile-menu-btn" aria-label="Open menu">☰</button>
+      </div>
+    </div>
+
+    <div id="mobileDrawer" class="mobile-drawer" aria-label="Mobile Navigation">
+      <a href="#trending">Trending Games</a>
+      <a href="#popular">Popular Mini Games</a>
+      <a href="#new-games">New Games</a>
+      <a href="#recent">Recently Played</a>
+      <a href="#categories">Categories</a>
+      <a href="#scores">Top Scores &amp; Achievements</a>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-badge">⚡ 10 Instant HTML5 Mini Games • Zero Downloads</div>
+          <h1>Play More. <span class="highlight">Laugh More.</span> Challenge Yourself.</h1>
+          <p class="hero-tagline">
+            Jump straight into fast, addictive arcade, puzzle, and reflex games right in your browser—built for mobile, tablet, and desktop.
+          </p>
+          <div class="hero-cta">
+            <button id="heroPlayNowBtn" class="btn btn-primary">🎮 Play Now</button>
+            <button id="heroRandomBtn" class="btn btn-secondary">🎲 Random Game</button>
+          </div>
+        </div>
+
+        <!-- Daily Challenge Card -->
+        <aside class="daily-card" aria-label="Daily Challenge">
+          <div class="daily-header">
+            <span class="daily-pill">📅 Daily Challenge</span>
+            <span id="dailyStatus" class="daily-status">⏳ Ready to Play</span>
+          </div>
+          <h2 id="dailyTitle" class="daily-title">Loading Challenge...</h2>
+          <p id="dailyDesc" class="daily-desc">Complete today's target score to earn the Daily Challenger badge.</p>
+          <div class="daily-footer">
+            <span style="font-size:0.8rem;color:var(--text-muted);">Resets daily at midnight</span>
+            <button id="dailyPlayBtn" class="btn btn-primary btn-sm">Accept Challenge</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Separated Advertisement Zone 1 (Future Google AdSense Top Banner) -->
+    <section class="ad-section" aria-label="Advertisement">
+      <div class="container">
+        <div class="ad-container">
+          <span class="ad-label">Advertisement</span>
+          <p class="ad-placeholder-text">Reserved Banner Slot (728×90 Desktop / 320×50 Mobile) — Future Google AdSense Placement</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Trending Games -->
+    <section id="trending" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🔥 Trending Games</h2>
+            <p class="section-subtitle">Fast-paced favorites players keep coming back to.</p>
+          </div>
+        </div>
+        <div id="trendingGrid" class="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- Popular Mini Games -->
+    <section id="popular" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">⭐ Popular Mini Games</h2>
+            <p class="section-subtitle">Timeless classics and crowd-pleasing arcade hits.</p>
+          </div>
+        </div>
+        <div id="popularGrid" class="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- New Games -->
+    <section id="new-games" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">✨ New Games</h2>
+            <p class="section-subtitle">Fresh challenges to test your speed, memory, and luck.</p>
+          </div>
+        </div>
+        <div id="newGrid" class="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- Separated Advertisement Zone 2 -->
+    <section class="ad-section" aria-label="Advertisement">
+      <div class="container">
+        <div class="ad-container">
+          <span class="ad-label">Advertisement</span>
+          <p class="ad-placeholder-text">Reserved Responsive In-Feed Ad Unit — Separated from Active Gameplay</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recently Played -->
+    <section id="recent" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🕒 Recently Played</h2>
+            <p class="section-subtitle">Pick up right where you left off (saved locally on your device).</p>
+          </div>
+        </div>
+        <div id="recentGrid" class="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- Categories & Full Game Catalog -->
+    <section id="categories" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">🎯 Browse by Category</h2>
+            <p class="section-subtitle">All 10 playable mini games—filter by genre or search.</p>
+          </div>
+        </div>
+
+        <div class="filter-bar">
+          <div class="category-pills" role="tablist" aria-label="Game categories">
+            <button class="cat-pill active" data-cat="All">All (10)</button>
+            <button class="cat-pill" data-cat="Arcade">Arcade</button>
+            <button class="cat-pill" data-cat="Puzzle">Puzzle</button>
+            <button class="cat-pill" data-cat="Reflex">Reflex</button>
+            <button class="cat-pill" data-cat="Strategy">Strategy</button>
+            <button class="cat-pill" data-cat="Classic">Classic</button>
+          </div>
+
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="gameSearchInput" placeholder="Search games..." aria-label="Search games" />
+          </div>
+        </div>
+
+        <div id="catalogGrid" class="games-grid"></div>
+      </div>
+    </section>
+
+    <!-- Top Scores & Achievements -->
+    <section id="scores" class="section">
+      <div class="container two-col-panels">
+        <div class="panel">
+          <div class="section-header" style="margin-bottom:12px;">
+            <h2 class="section-title">🏆 Top Scores (Local)</h2>
+            <button id="clearScoresBtn" class="btn btn-secondary btn-sm">Clear</button>
+          </div>
+
+          <div class="player-name-bar">
+            <label for="playerNameInput" style="font-size:0.86rem;font-weight:700;">Player Tag:</label>
+            <input type="text" id="playerNameInput" maxlength="18" placeholder="Enter your nickname" />
+            <button id="saveNameBtn" class="btn btn-primary btn-sm">Save</button>
+          </div>
+
+          <div class="leaderboard-table-wrap">
+            <table class="leaderboard-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Game</th>
+                  <th>Score</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboardBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="section-header" style="margin-bottom:14px;">
+            <h2 class="section-title">🏅 Achievements</h2>
+          </div>
+          <div id="achievementsGrid" class="achievements-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="brand" style="margin-bottom:10px;">
+            <div class="brand-icon" aria-hidden="true">▶</div>
+            <div class="brand-text">PLAY<span>NOVA</span></div>
+          </div>
+          <p style="font-size:0.9rem;color:var(--text-secondary);max-width:340px;">
+            Play More. Laugh More. Challenge Yourself. Fast, free HTML5 mini games built for every screen.
+          </p>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.95rem;margin-bottom:10px;">Platform</h3>
+          <ul class="footer-links">
+            <li><a href="#trending">Trending Games</a></li>
+            <li><a href="#categories">All Categories</a></li>
+            <li><a href="#scores">Local Leaderboard</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 style="font-size:0.95rem;margin-bottom:10px;">Legal &amp; Info</h3>
+          <ul class="footer-links">
+            <li><button type="button" data-info="about">About PLAYNOVA</button></li>
+            <li><button type="button" data-info="contact">Contact</button></li>
+            <li><button type="button" data-info="privacy">Privacy Policy</button></li>
+            <li><button type="button" data-info="terms">Terms of Service</button></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© 2026 PLAYNOVA. All rights reserved.</span>
+        <span>All scores &amp; progress are stored locally in your browser.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Game Arena Modal -->
+  <div id="gameModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalGameTitle">
+    <div class="game-modal">
+      <div class="game-modal-header">
+        <div id="modalGameTitle" class="game-modal-title">Game</div>
+        <div class="game-hud">
+          <span id="modalScorePill" class="hud-pill">Score: 0</span>
+          <span id="modalBestPill" class="hud-pill">Best: —</span>
+          <span id="modalExtraPill" class="hud-pill">Ready</span>
+          <button id="modalPauseBtn" class="btn btn-secondary btn-sm">⏸ Pause</button>
+          <button id="modalRestartBtn" class="btn btn-secondary btn-sm">🔄 Restart</button>
+          <button id="modalCloseBtn" class="icon-btn" aria-label="Close game">✕</button>
+        </div>
+      </div>
+
+      <div class="game-stage-wrap">
+        <div id="gameStage"></div>
+        <div id="gameOverlay" class="game-overlay">
+          <h3 id="overlayTitle">Ready?</h3>
+          <p id="overlayDesc">Instructions</p>
+          <div id="overlayActions" class="overlay-actions"></div>
+        </div>
+      </div>
+
+      <div class="game-modal-footer">
+        <span id="modalControlsHint">Controls: Tap or Keyboard</span>
+        <div style="display:flex;gap:8px;">
+          <button id="modalSoundBtn" class="btn btn-secondary btn-sm">🔊 Sound On</button>
+          <button id="modalShareBtn" class="btn btn-primary btn-sm">🔗 Share Game</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Info Modal (About / Contact / Privacy / Terms) -->
+  <div id="infoModalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="infoModalTitle">
+    <div class="info-modal">
+      <div class="game-modal-header">
+        <div id="infoModalTitle" class="game-modal-title">Info</div>
+        <button id="infoModalCloseBtn" class="icon-btn" aria-label="Close info modal">✕</button>
+      </div>
+      <div id="infoModalBody" class="info-modal-body"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="js/games.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
